@@ -114,7 +114,7 @@ def roles(*allowed):
         return wrapper
     return deco
 
-@app.get("/")
+@app.get("/dashboard")
 def home():
     if current_user():
         return redirect("/dashboard")
