@@ -10,7 +10,7 @@
 <div><h2>Create customer account</h2><form id="register-form"><input name="name" placeholder="Full name" required><input name="email" type="email" placeholder="Email" required><input name="password" type="password" minlength="8" placeholder="Password (8+ characters)" required><button class="secondary">Create account</button></form></div>
 <div class="demo"><b>Demo accounts</b><small>Customer: customer@foodrush.test / customer123</small><small>Restaurant: restaurant@foodrush.test / restaurant123</small><small>Delivery: delivery@foodrush.test / delivery123</small><small>Admin: admin@foodrush.test / admin123</small></div>
 </section>
-<div id="app" hidden>
+<div id="app">
 <section class="toolbar"><div><h2 id="welcome">Welcome</h2><p id="role-hint"></p></div><button class="ghost" id="logout">Log out</button></section>
 <section id="customer-view" hidden><div class="search"><input id="search" placeholder="Search restaurant, cuisine or area"><button id="search-btn">Search</button></div><div id="restaurants" class="grid"></div><div class="panel"><h2>Your cart</h2><div id="cart"></div><input id="address" placeholder="Delivery address"><input id="coupon" placeholder="Coupon code (try WELCOME10)"><button id="place-order">Place order</button></div></section>
 <section id="restaurant-view" hidden><div class="panel"><h2>Restaurant dashboard</h2><div id="restaurant-summary"></div><h3>Add a menu item</h3><form id="menu-form" class="inline"><input name="name" placeholder="Dish name" required><input name="description" placeholder="Description"><input name="price" type="number" min="0" step=".01" placeholder="Price" required><input name="category" placeholder="Category"><button>Add item</button></form></div></section>
