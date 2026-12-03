@@ -4,7 +4,23 @@ function toast(s){$("#toast").textContent=s;$("#toast").style.display="block";se
 function money(n){return "₹"+Number(n).toFixed(2)}
 function showRole(){["customer","restaurant","delivery","admin"].forEach(x=>$("#"+x+"-view").hidden=me.role!==x);$("#auth").hidden=true;$("#app").hidden=false;$("#welcome").textContent="Hello, "+me.name;$("#nav-user").textContent=me.role.toUpperCase();$("#role-hint").textContent=({customer:"Browse restaurants and place an order.",restaurant:"Manage your menu and incoming orders.",delivery:"Pick up ready orders and complete deliveries.",admin:"Monitor platform orders and revenue."})[me.role];}
 async function loadMe(){const d=await api("/api/me");me=d.user;if(me){showRole();if(me.role==="customer")loadRestaurants();if(me.role==="admin")loadAdmin();if(me.role==="restaurant")loadRestaurantSummary();loadOrders()}else{$("#auth").hidden=false;$("#app").hidden=true;$("#nav-user").textContent="Not logged in"}}
-$("#login-form").onsubmit=async e=>{e.preventDefault();try{const f=new FormData(e.target);await api("/api/login",{method:"POST",body:JSON.stringify(Object.fromEntries(f))});e.target.reset();await loadMe()}catch(x){toast(x.message)}};
+$("#login-form").onsubmit = async e => {
+    e.preventDefault();
+
+    try {
+        const f = new FormData(e.target);
+
+        await api("/api/login", {
+            method: "POST",
+            body: JSON.stringify(Object.fromEntries(f))
+        });
+
+        window.location.href = "/dashboard";
+
+    } catch (x) {
+        toast(x.message);
+    }
+};
 $("#register-form").onsubmit=async e=>{e.preventDefault();try{const f=new FormData(e.target);await api("/api/register",{method:"POST",body:JSON.stringify(Object.fromEntries(f))});toast("Account created. Please log in.");e.target.reset()}catch(x){toast(x.message)}};
 $("#logout").onclick=async()=>{await api("/api/logout",{method:"POST"});cart=[];loadMe()};
 async function loadRestaurants(){try{const d=await api("/api/restaurants?q="+encodeURIComponent($("#search").value));$("#restaurants").innerHTML=d.restaurants.map(r=>`<article class="restaurant"><span class="pill">${r.cuisine}</span><h3>${r.name}</h3><p>${r.area} · ${r.description||""}</p><button onclick="openMenu(${r.id},'${r.name.replace(/'/g,"\\'")}')">View menu</button></article>`).join("")||"<p>No restaurants found.</p>"}catch(e){toast(e.message)}}
