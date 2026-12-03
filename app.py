@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify, session, render_template
+from flask import Flask, request, jsonify, session, render_template, redirect
 import sqlite3, os, hashlib, secrets
 from functools import wraps
 from datetime import datetime
@@ -116,6 +116,15 @@ def roles(*allowed):
 
 @app.get("/")
 def home():
+    if current_user():
+        return redirect("/dashboard")
+    return render_template("index.html")
+
+
+@app.get("/dashboard")
+def dashboard():
+    if not current_user():
+        return redirect("/")
     return render_template("index.html")
 
 @app.get("/api/me")
