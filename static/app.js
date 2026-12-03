@@ -2,7 +2,28 @@ const $=s=>document.querySelector(s);let me=null,cart=[],selectedRestaurant=null
 async function api(url,opts={}){const r=await fetch(url,{headers:{"Content-Type":"application/json",...(opts.headers||{})},...opts});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||"Something went wrong");return d}
 function toast(s){$("#toast").textContent=s;$("#toast").style.display="block";setTimeout(()=>$("#toast").style.display="none",3000)}
 function money(n){return "₹"+Number(n).toFixed(2)}
-function showRole(){["customer","restaurant","delivery","admin"].forEach(x=>$("#"+x+"-view").hidden=me.role!==x);$("#auth").hidden=true;$("#app").hidden=false;$("#welcome").textContent="Hello, "+me.name;$("#nav-user").textContent=me.role.toUpperCase();$("#role-hint").textContent=({customer:"Browse restaurants and place an order.",restaurant:"Manage your menu and incoming orders.",delivery:"Pick up ready orders and complete deliveries.",admin:"Monitor platform orders and revenue."})[me.role];}
+function showRole() {
+    ["customer", "restaurant", "delivery", "admin"].forEach(x => {
+        const view = $("#" + x + "-view");
+        if (view) view.hidden = me.role !== x;
+    });
+
+    const auth = $("#auth");
+    if (auth) auth.hidden = true;
+
+    const app = $("#app");
+    if (app) app.hidden = false;
+
+    $("#welcome").textContent = "Hello, " + me.name;
+    $("#nav-user").textContent = me.role.toUpperCase();
+
+    $("#role-hint").textContent = ({
+        customer: "Browse restaurants and place an order.",
+        restaurant: "Manage your menu and incoming orders.",
+        delivery: "Pick up ready orders and complete deliveries.",
+        admin: "Monitor platform orders and revenue."
+    })[me.role];
+}
 async function loadMe(){const d=await api("/api/me");me=d.user;if(me){showRole();if(me.role==="customer")loadRestaurants();if(me.role==="admin")loadAdmin();if(me.role==="restaurant")loadRestaurantSummary();loadOrders()}else{$("#auth").hidden=false;$("#app").hidden=true;$("#nav-user").textContent="Not logged in"}}
 $("#login-form").onsubmit = async e => {
     e.preventDefault();
