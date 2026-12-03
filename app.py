@@ -114,17 +114,13 @@ def roles(*allowed):
         return wrapper
     return deco
 
-@app.get("/dashboard")
+@app.get("/")
 def home():
-    if current_user():
-        return redirect("/dashboard")
     return render_template("index.html")
 
 
 @app.get("/dashboard")
 def dashboard():
-    if not current_user():
-        return redirect("/")
     return render_template("index.html")
 
 @app.get("/api/me")
