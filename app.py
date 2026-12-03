@@ -121,7 +121,7 @@ def home():
 
 @app.get("/dashboard")
 def dashboard():
-    return render_template("index.html")
+    return render_template("dashboard.html")
 
 @app.get("/api/me")
 def me():
