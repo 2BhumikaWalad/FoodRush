@@ -24,7 +24,31 @@ function showRole() {
         admin: "Monitor platform orders and revenue."
     })[me.role];
 }
-async function loadMe(){const d=await api("/api/me");me=d.user;if(me){showRole();if(me.role==="customer")loadRestaurants();if(me.role==="admin")loadAdmin();if(me.role==="restaurant")loadRestaurantSummary();loadOrders()}else{$("#auth").hidden=false;$("#app").hidden=true;$("#nav-user").textContent="Not logged in"}}
+async function loadMe() {
+    const d = await api("/api/me");
+    me = d.user;
+
+    if (me) {
+        showRole();
+
+        if (me.role === "customer") {
+            await loadRestaurants();
+        }
+
+        if (me.role === "admin") await loadAdmin();
+        if (me.role === "restaurant") await loadRestaurantSummary();
+
+        await loadOrders();
+    } else {
+        const auth = $("#auth");
+        const app = $("#app");
+
+        if (auth) auth.hidden = false;
+        if (app) app.hidden = true;
+
+        $("#nav-user").textContent = "Not logged in";
+    }
+}
 $("#login-form").onsubmit = async e => {
     e.preventDefault();
 
