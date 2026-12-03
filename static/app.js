@@ -21,7 +21,31 @@ $("#login-form").onsubmit = async e => {
         toast(x.message);
     }
 };
-$("#register-form").onsubmit=async e=>{e.preventDefault();try{const f=new FormData(e.target);await api("/api/register",{method:"POST",body:JSON.stringify(Object.fromEntries(f))});toast("Account created. Please log in.");e.target.reset()}catch(x){toast(x.message)}};
+$("#register-form").onsubmit = async e => {
+    e.preventDefault();
+
+    try {
+        const f = new FormData(e.target);
+
+        await api("/api/register", {
+            method: "POST",
+            body: JSON.stringify(Object.fromEntries(f))
+        });
+
+        await api("/api/login", {
+            method: "POST",
+            body: JSON.stringify({
+                email: f.get("email"),
+                password: f.get("password")
+            })
+        });
+
+        window.location.href = "/dashboard";
+
+    } catch (x) {
+        toast(x.message);
+    }
+};
 $("#logout").onclick=async()=>{await api("/api/logout",{method:"POST"});cart=[];loadMe()};
 async function loadRestaurants(){try{const d=await api("/api/restaurants?q="+encodeURIComponent($("#search").value));$("#restaurants").innerHTML=d.restaurants.map(r=>`<article class="restaurant"><span class="pill">${r.cuisine}</span><h3>${r.name}</h3><p>${r.area} · ${r.description||""}</p><button onclick="openMenu(${r.id},'${r.name.replace(/'/g,"\\'")}')">View menu</button></article>`).join("")||"<p>No restaurants found.</p>"}catch(e){toast(e.message)}}
 $("#search-btn").onclick=loadRestaurants;$("#search").onkeydown=e=>{if(e.key==="Enter")loadRestaurants()};
